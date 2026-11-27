@@ -1,0 +1,475 @@
+{
+  "entities": {
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global storefront settings such as bKash Send Money number, thumbnail banner height, Meta AI URL, and shortcut links.",
+      "type": "object",
+      "properties": {
+        "bkashNumber": {
+          "type": "string",
+          "pattern": "^01[3-9]\\d{8}$",
+          "minLength": 11,
+          "maxLength": 11,
+          "description": "Merchant bKash Personal number for Send Money."
+        },
+        "bannerHeight": {
+          "type": "number",
+          "description": "Product card thumbnail height in pixels (115-240)."
+        },
+        "autoNameFromThumbnail": {
+          "type": "boolean",
+          "description": "Whether uploaded thumbnail filenames auto-populate app titles."
+        },
+        "metaAiUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Primary Meta AI assistant URL."
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 20,
+          "description": "Merchant WhatsApp contact number for direct customer support."
+        },
+        "shortcuts": {
+          "type": "array",
+          "description": "List of up to 20 custom shortcut links."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["bkashNumber", "bannerHeight", "autoNameFromThumbnail", "metaAiUrl", "shortcuts", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Public storefront product card visible to all shoppers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "badge": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "rating": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["TOP-UP", "SUBSCRIPTION", "PANEL", "TOOLS"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "gradient": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "iconKey": {
+          "type": "string",
+          "enum": ["flame", "crosshair", "play", "palette", "scissors", "headphones", "shield", "bot", "sparkles"]
+        },
+        "setupGuide": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "linkLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "extraLinksCount": {
+          "type": "number"
+        },
+        "durationOptions": {
+          "type": "array",
+          "description": "Up to 10 customizable duration/hour packages with label and price."
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "hideBannerText": {
+          "type": "boolean"
+        },
+        "thumbZoom": {
+          "type": "number"
+        },
+        "thumbPosX": {
+          "type": "number"
+        },
+        "thumbPosY": {
+          "type": "number"
+        },
+        "thumbScrim": {
+          "type": "number"
+        },
+        "thumbFit": {
+          "type": "string",
+          "enum": ["cover", "contain"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "subtitle", "badge", "rating", "category", "price", "gradient", "iconKey", "setupGuide", "linkLabel", "sortOrder", "updatedAt"]
+    },
+    "ProductSecret": {
+      "title": "ProductSecret",
+      "description": "Admin-only protected setup key, primary setup link, and extra links for each product.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "setupLink": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "setupKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "extraLinks": {
+          "type": "array",
+          "description": "Up to 15 extra links attached to the product."
+        },
+        "keyPool": {
+          "type": "array",
+          "description": "Up to 100 admin-managed auto-delivery license keys with duration filter and used state."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "setupLink", "setupKey", "updatedAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Customer wallet balance isolated by userId.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "balance": {
+          "type": "number"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "balance", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with payment proof and admin-unlocked setup key/links.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "productId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "productSubtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "price": {
+          "type": "number"
+        },
+        "durationIndex": {
+          "type": "number",
+          "description": "Zero-based index into Product.durationOptions when a duration option is purchased."
+        },
+        "durationLabel": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Selected duration label (e.g., ৬ ঘন্টা, ১২ ঘন্টা, ২৪ ঘন্টা)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bKash Send Money", "Wallet"]
+        },
+        "trxId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{8,12}$",
+          "minLength": 8,
+          "maxLength": 12
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "aiVerified": {
+          "type": "boolean",
+          "description": "Whether AI Robot confirmed the bKash screenshot matched the claimed amount and receiver."
+        },
+        "aiSummary": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Short Bengali AI payment check summary."
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "setupLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "setupKey": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "extraLinks": {
+          "type": "array"
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "productId", "productTitle", "productSubtitle", "price", "paymentMethod", "status", "createdAtLabel", "createdAt", "updatedAt"]
+    },
+    "DepositRequest": {
+      "title": "DepositRequest",
+      "description": "Customer bKash wallet deposit request pending admin approval.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "amount": {
+          "type": "number"
+        },
+        "trxId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{8,12}$",
+          "minLength": 8,
+          "maxLength": 12
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "amount", "trxId", "status", "createdAtLabel", "createdAt", "updatedAt"]
+    },
+    "UsedTrxId": {
+      "title": "UsedTrxId",
+      "description": "Global registry preventing duplicate bKash TrxID reuse across customers.",
+      "type": "object",
+      "properties": {
+        "trxId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{8,12}$",
+          "minLength": 8,
+          "maxLength": 12
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trxId", "userId", "createdAt"]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Customer support message with optional photo attachment and auto/admin replies.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "userEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sender": {
+          "type": "string",
+          "enum": ["user", "auto", "admin"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "sender", "text", "createdAtLabel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/storeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/StoreConfig" },
+      "description": "Public storefront configuration (main document)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public product catalog cards."
+    },
+    "/productSecrets/{productId}": {
+      "schema": { "$ref": "#/entities/ProductSecret" },
+      "description": "Admin-only setup keys and download links."
+    },
+    "/wallets/{userId}": {
+      "schema": { "$ref": "#/entities/Wallet" },
+      "description": "User wallet balances."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer product orders."
+    },
+    "/deposits/{depositId}": {
+      "schema": { "$ref": "#/entities/DepositRequest" },
+      "description": "Customer bKash deposit requests."
+    },
+    "/usedTrxIds/{trxId}": {
+      "schema": { "$ref": "#/entities/UsedTrxId" },
+      "description": "Unique TrxID lock documents."
+    },
+    "/supportMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Customer support threads with optional photo attachments."
+    }
+  }
+}

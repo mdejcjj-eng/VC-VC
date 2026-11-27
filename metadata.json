@@ -1,0 +1,6 @@
+{
+  "name": "PANELBAZAR.COM",
+  "description": "Digital Bazar - Fast & Trusted digital top-ups, subscriptions, panels, and tools marketplace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
